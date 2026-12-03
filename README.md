@@ -1,6 +1,6 @@
 # Medical Image Registration & Segmentation — Research Notebooks
 
-Research notebooks from my work as a Research Assistant. Organized to mirror the "Research Experience" section of my CV. Each notebook here corresponds to a specific sub-project described there.
+Research notebooks from my work as a research assistant on brain MRI registration and segmentation. Each section below is one sub-project.
 
 > These are research-in-progress notebooks, not polished final deliverables.
 
