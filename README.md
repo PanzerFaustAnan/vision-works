@@ -1,6 +1,6 @@
 # Medical Image Registration & Segmentation — Research Notebooks
 
-Research notebooks from my work as a research assistant on brain MRI registration and segmentation. Each section below is one sub-project.
+Research notebooks on MRI registration and segmentation, from my work as a research assistant and my own projects. Each section below is one sub-project.
 
 > These are research-in-progress notebooks, not polished final deliverables.
 
@@ -41,9 +41,26 @@ Quantitative comparison of SynthSeg (v1.0, v2.0) against FastSurfer on the Mindb
 
 ---
 
+## 3. nnU-Net v2 on TotalSegmentator MRI
+
+Reproduced the official nnU-Net v2 pipeline (fingerprint → plans → preprocessing → 3d_fullres training → validation) on 20 subjects of the TotalSegmentator MRI dataset, 50 anatomical structures merged into one label map. I changed only two things to fit Kaggle's 12-hour limit and the left/right structure pairs: no mirroring augmentation, and 50 epochs instead of 1000. Fold 0 (16 training, 4 validation subjects) reaches a mean Dice of 0.46 over the 44 structures present in validation, from 0.85 for the vertebrae down to near 0 for the pancreas and adrenal glands.
+
+One validation subject scored 0.06 against 0.60–0.67 for the rest, with its prediction mirrored left to right. It is the only scan of the 20 stored in LPS order; the others are RAS. With mirroring off and nnU-Net's default reader keeping the stored array order, the model learned which end of the array each side is on. A check with the same trained model confirmed it: reoriented to RAS, that subject scores 0.69, and a good subject flipped to LPS drops from 0.60 to 0.07.
+
+📁 [`nnU-Net_TotalSegmentator_MRI.ipynb`](./nnU-Net_TotalSegmentator_MRI.ipynb)
+[![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/ahmedanan17/nnu-net-v2-on-totalsegmentator-mri)
+
+![Validation Dice per structure](figures/nnunet_dice_per_structure.png)
+
+*Dice per structure on the 4 validation subjects (fold 0, 50 epochs). The dashed line is the mean over the 44 structures present in validation.*
+
+Data: TotalSegmentator MRI v2.0.0 (Wasserthal, Akinci D'Antonoli et al., Radiology 2025), CC BY-NC-SA 2.0.
+
+---
+
 ## Tech Stack
 
-Python, PyTorch, TensorFlow/Keras, NumPy/SciPy, HuggingFace Transformers, FreeSurfer, SynthSeg, VoxelMorph, Google Colab (GPU)
+Python, PyTorch, TensorFlow/Keras, NumPy/SciPy, nibabel, HuggingFace Transformers, FreeSurfer, SynthSeg, VoxelMorph, nnU-Net v2, Google Colab (GPU), Kaggle (GPU)
 
 ---
 
